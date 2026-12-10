@@ -13,21 +13,25 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @Table(name = "account")
-public class Account {
+public class AccountEntity {
 
     @Id
     @GeneratedValue
     @UuidGenerator
+    @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
     @ManyToOne
     @JoinColumn(name = "status_id", nullable = false)
-    private AccountStatus status;
+    private AccountStatusEntity status;
 
     @ManyToOne
     @JoinColumn(name = "client_id", nullable = false)
-    private Client client;
+    private ClientEntity client;
 
+    @Column(name = "account_type")
     private String accountType;
+
+    @Column(name = "currency_code")
     private String currencyCode;
 }

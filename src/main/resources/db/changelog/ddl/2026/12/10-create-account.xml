@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+    <changeSet id="20261210-3-create-account" author="roman">
+        <sql>
+            CREATE TABLE account (
+                                     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                                     status_id INT NOT NULL,
+                                     client_id UUID NOT NULL,
+                                     account_type VARCHAR(50),
+                                     currency_code VARCHAR(10),
+                                     CONSTRAINT fk_account_status FOREIGN KEY (status_id) REFERENCES account_status(id),
+                                     CONSTRAINT fk_account_client FOREIGN KEY (client_id) REFERENCES client(id)
+            );
+        </sql>
+    </changeSet>
+</databaseChangeLog>

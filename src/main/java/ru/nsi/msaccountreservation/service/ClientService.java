@@ -3,7 +3,7 @@ package ru.nsi.msaccountreservation.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.nsi.msaccountreservation.entity.Client;
+import ru.nsi.msaccountreservation.entity.ClientEntity;
 import ru.nsi.msaccountreservation.repository.ClientRepository;
 
 import java.util.List;
@@ -17,16 +17,16 @@ public class ClientService {
 
     private final ClientRepository clientRepository;
 
-    public List<Client> findAll() {
+    public List<ClientEntity> findAll() {
         return clientRepository.findAll();
     }
 
-    public Optional<Client> findById(UUID id) {
+    public Optional<ClientEntity> findById(UUID id) {
         return clientRepository.findById(id);
     }
 
     @Transactional
-    public Client save(Client client) {
+    public ClientEntity save(ClientEntity client) {
         return clientRepository.save(client);
     }
 

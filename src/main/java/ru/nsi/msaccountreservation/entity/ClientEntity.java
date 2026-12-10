@@ -1,9 +1,6 @@
 package ru.nsi.msaccountreservation.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -16,17 +13,32 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @Table(name = "client")
-public class Client {
+public class ClientEntity {
 
     @Id
     @GeneratedValue
     @UuidGenerator
+    @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
+
+    @Column(name = "full_name")
     private String fullName;
+
+    @Column(name = "citizenship")
     private String citizenship;
+
+    @Column(name = "client_type")
     private String clientType;
+
+    @Column(name = "document_number")
     private String documentNumber;
+
+    @Column(name = "document_series")
     private String documentSeries;
+
+    @Column(name = "document_type")
     private String documentType;
+
+    @Column(name = "mdm_code")
     private Long mdmCode;
 }

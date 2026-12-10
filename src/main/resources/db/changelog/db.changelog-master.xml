@@ -5,7 +5,9 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
 
-    <include file="changes/001-create-client.xml" relativeToChangelogFile="true"/>
-    <include file="changes/002-create-account-status.xml" relativeToChangelogFile="true"/>
-    <include file="changes/003-create-account.xml" relativeToChangelogFile="true"/>
+    <include file="ddl/2026/12/10-create-client.xml" relativeToChangelogFile="true"/>
+    <include file="ddl/2026/12/10-create-account-status.xml" relativeToChangelogFile="true"/>
+    <include file="ddl/2026/12/10-create-account.xml" relativeToChangelogFile="true"/>
+    <include file="dml/2026/12/10-insert-account-statuses.xml" relativeToChangelogFile="true"/>
+
 </databaseChangeLog>

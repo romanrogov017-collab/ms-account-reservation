@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+    <changeSet id="20261210-1-create-client" author="roman">
+        <sql>
+            CREATE TABLE client (
+                                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                                    full_name VARCHAR(255),
+                                    citizenship VARCHAR(100),
+                                    client_type VARCHAR(50),
+                                    document_number VARCHAR(50),
+                                    document_series VARCHAR(50),
+                                    document_type VARCHAR(50),
+                                    mdm_code BIGINT
+            );
+        </sql>
+    </changeSet>
+</databaseChangeLog>
