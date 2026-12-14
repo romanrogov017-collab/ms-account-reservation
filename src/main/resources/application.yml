@@ -15,10 +15,22 @@ spring:
     properties:
       hibernate:
         format_sql: true
+    open-in-view: false
 
   liquibase:
     change-log: classpath:/db/changelog/db.changelog-master.xml
     enabled: true
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health, info, threaddump, heapdump
+  endpoint:
+    heapdump:
+      access: unrestricted
 
 server:
   port: ${SERVER_PORT:8080}
