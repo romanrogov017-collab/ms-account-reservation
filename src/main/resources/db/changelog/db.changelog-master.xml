@@ -7,5 +7,6 @@
 
     <include file="ddl/2026/12/10-create-tables.xml" relativeToChangelogFile="true"/>
     <include file="dml/2026/12/10-insert-account-statuses.xml" relativeToChangelogFile="true"/>
+    <include file="ddl/2026/12/16-alter-table-client.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

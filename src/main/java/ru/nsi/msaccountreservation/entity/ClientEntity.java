@@ -4,8 +4,11 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -18,27 +21,29 @@ public class ClientEntity {
     @Id
     @GeneratedValue
     @UuidGenerator
-    @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
-    @Column(name = "full_name")
-    private String fullName;
+    @Column(name = "mdm_id")
+    private Long mdmId;
 
-    @Column(name = "citizenship")
-    private String citizenship;
+    @Column(name = "first_name")
+    private String firstName;
 
-    @Column(name = "client_type")
-    private String clientType;
+    @Column(name = "last_name")
+    private String lastName;
 
-    @Column(name = "document_number")
-    private String documentNumber;
+    @Column(name = "middle_name")
+    private String middleName;
 
-    @Column(name = "document_series")
-    private String documentSeries;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status")
+    private ClientStatus status = ClientStatus.ACTIVE;
 
-    @Column(name = "document_type")
-    private String documentType;
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
 
-    @Column(name = "mdm_code")
-    private Long mdmCode;
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 }
