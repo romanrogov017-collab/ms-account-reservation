@@ -43,3 +43,6 @@ DELETE http://localhost:8080/api/v1/clients/20d41c1d-b87e-4da9-b18b-e795399ec937
 
 ### 9. Проверить exists (ожидается 200)
 GET http://localhost:8080/api/v1/clients/20d41c1d-b87e-4da9-b18b-e795399ec937/exists
+
+### 10. Проверка exchangerate.host
+GET http://localhost:8080/api/v1/currency/rate?from=USD&to=EUR

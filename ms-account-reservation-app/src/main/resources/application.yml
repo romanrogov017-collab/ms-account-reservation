@@ -21,6 +21,11 @@ spring:
     change-log: classpath:/db/changelog/db.changelog-master.xml
     enabled: true
 
+app:
+  currency-client:
+    base-url: https://api.exchangerate.host
+    api-key: ${CURRENCY_API_KEY:584e43712c5c068242c1f541eabed890}
+
 management:
   server:
     port: 8081
