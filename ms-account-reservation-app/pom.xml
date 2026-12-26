@@ -59,34 +59,9 @@
 
     <build>
         <plugins>
-            <!-- spring-boot-maven-plugin ТОЛЬКО здесь (в запускаемом модуле) -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-
-            <plugin>
-                <groupId>org.openapitools</groupId>
-                <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>7.10.0</version>
-                <executions>
-                    <execution>
-                        <phase>generate-sources</phase>
-                        <goals><goal>generate</goal></goals>
-                        <configuration>
-                            <inputSpec>${project.basedir}/src/main/resources/ms-account-reservation.yaml</inputSpec>                            <generatorName>spring</generatorName>
-                            <apiPackage>ru.nsi.msaccountreservation.api</apiPackage>
-                            <modelPackage>ru.nsi.msaccountreservation.model</modelPackage>
-                            <configOptions>
-                                <interfaceOnly>true</interfaceOnly>
-                                <useSpringBoot3>true</useSpringBoot3>
-                                <skipDefaultInterface>true</skipDefaultInterface>
-                                <openApiNullable>false</openApiNullable>
-                                <documentationProvider>none</documentationProvider>
-                            </configOptions>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>

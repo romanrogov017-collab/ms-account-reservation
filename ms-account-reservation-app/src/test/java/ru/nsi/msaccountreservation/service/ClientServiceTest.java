@@ -9,11 +9,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import ru.nsi.msaccountreservation.dto.*;
 import ru.nsi.msaccountreservation.entity.ClientEntity;
 import ru.nsi.msaccountreservation.entity.ClientStatus;
 import ru.nsi.msaccountreservation.exception.ClientAlreadyExistsException;
 import ru.nsi.msaccountreservation.exception.ClientNotFoundException;
-import ru.nsi.msaccountreservation.model.*;
 import ru.nsi.msaccountreservation.repository.ClientRepository;
 
 import java.util.List;
@@ -76,7 +76,7 @@ class ClientServiceTest {
         assertNotNull(response);
         assertEquals(1234567890L, response.getMdmId());
         assertEquals("Иван", response.getFirstName());
-        assertEquals(ru.nsi.msaccountreservation.model.ClientStatus.ACTIVE, response.getStatus());
+        assertEquals(ClientStatus.ACTIVE, response.getStatus());
     }
 
     /**

@@ -8,13 +8,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import ru.nsi.msaccountreservation.model.ClientCreateRequest;
-import ru.nsi.msaccountreservation.model.ClientUpdateRequest;
+import ru.nsi.msaccountreservation.dto.ClientCreateRequest;
+import ru.nsi.msaccountreservation.dto.ClientUpdateRequest;
 
 import java.util.UUID;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -36,7 +37,7 @@ class ClientControllerIntegrationTest {
         request.setLastName("Тестов");
 
         // Отправляем POST-запрос и проверяем ответ
-        mockMvc.perform(post("/api/v1/clients")
+        mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -54,7 +55,7 @@ class ClientControllerIntegrationTest {
                 }
                 """;
 
-        mockMvc.perform(post("/api/v1/clients")
+        mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(invalidJson))
                 .andExpect(status().isBadRequest());
@@ -72,7 +73,7 @@ class ClientControllerIntegrationTest {
         createRequest.setFirstName("Тест");
         createRequest.setLastName("Тестов");
 
-        String responseJson = mockMvc.perform(post("/api/v1/clients")
+        String responseJson = mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(createRequest)))
                 .andExpect(status().isCreated())
@@ -84,7 +85,7 @@ class ClientControllerIntegrationTest {
         String clientId = objectMapper.readTree(responseJson).get("id").asText();
 
         // 3. Вызываем exists
-        mockMvc.perform(get("/api/v1/clients/{clientId}/exists", clientId))
+        mockMvc.perform(get("/clients/{clientId}/exists", clientId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.exists").value(true))
                 .andExpect(jsonPath("$.clientId").value(clientId))
@@ -98,7 +99,7 @@ class ClientControllerIntegrationTest {
     void checkClientExists_shouldReturn404_whenClientNotFound() throws Exception {
         UUID randomId = UUID.randomUUID();
 
-        mockMvc.perform(get("/api/v1/clients/{clientId}/exists", randomId))
+        mockMvc.perform(get("/clients/{clientId}/exists", randomId))
                 .andExpect(status().isNotFound());
     }
 
@@ -115,7 +116,7 @@ class ClientControllerIntegrationTest {
         createRequest.setLastName("Петров");
         createRequest.setMiddleName("Сергеевич");
 
-        String responseJson = mockMvc.perform(post("/api/v1/clients")
+        String responseJson = mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(createRequest)))
                 .andExpect(status().isCreated())
@@ -125,7 +126,7 @@ class ClientControllerIntegrationTest {
 
         String clientId = objectMapper.readTree(responseJson).get("id").asText();
 
-        mockMvc.perform(get("/api/v1/clients/{clientId}", clientId))
+        mockMvc.perform(get("/clients/{clientId}", clientId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(clientId))
                 .andExpect(jsonPath("$.firstName").value("Иван"))
@@ -142,7 +143,7 @@ class ClientControllerIntegrationTest {
     void getClientById_shouldReturn404_whenClientNotFound() throws Exception {
         UUID randomId = UUID.randomUUID();
 
-        mockMvc.perform(get("/api/v1/clients/{clientId}", randomId))
+        mockMvc.perform(get("/clients/{clientId}", randomId))
                 .andExpect(status().isNotFound());
     }
 
@@ -152,7 +153,7 @@ class ClientControllerIntegrationTest {
      */
     @Test
     void searchClients_shouldReturn200_withPageStructure() throws Exception {
-        mockMvc.perform(get("/api/v1/clients")
+        mockMvc.perform(get("/clients")
                         .param("page", "0")
                         .param("size", "20"))
                 .andExpect(status().isOk())
@@ -179,18 +180,18 @@ class ClientControllerIntegrationTest {
         second.setFirstName("Пётр");
         second.setLastName("ДругаяФамилия");
 
-        mockMvc.perform(post("/api/v1/clients")
+        mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(first)))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(post("/api/v1/clients")
+        mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(second)))
                 .andExpect(status().isCreated());
 
         // Ищем по lastName
-        mockMvc.perform(get("/api/v1/clients")
+        mockMvc.perform(get("/clients")
                         .param("lastName", "УникальныйФамилия"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content.length()").value(1))
@@ -209,7 +210,7 @@ class ClientControllerIntegrationTest {
         createRequest.setFirstName("Иван");
         createRequest.setLastName("Петров");
 
-        String responseJson = mockMvc.perform(post("/api/v1/clients")
+        String responseJson = mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(createRequest)))
                 .andExpect(status().isCreated())
@@ -220,11 +221,11 @@ class ClientControllerIntegrationTest {
         String clientId = objectMapper.readTree(responseJson).get("id").asText();
 
         // 2. Удаляем
-        mockMvc.perform(delete("/api/v1/clients/{clientId}", clientId))
+        mockMvc.perform(delete("/clients/{clientId}", clientId))
                 .andExpect(status().isNoContent());
 
         // 3. Проверяем, что статус стал DELETED
-        mockMvc.perform(get("/api/v1/clients/{clientId}", clientId))
+        mockMvc.perform(get("/clients/{clientId}", clientId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("DELETED"));
     }
@@ -236,7 +237,7 @@ class ClientControllerIntegrationTest {
     void deleteClient_shouldReturn404_whenClientNotFound() throws Exception {
         UUID randomId = UUID.randomUUID();
 
-        mockMvc.perform(delete("/api/v1/clients/{clientId}", randomId))
+        mockMvc.perform(delete("/clients/{clientId}", randomId))
                 .andExpect(status().isNotFound());
     }
 
@@ -251,7 +252,7 @@ class ClientControllerIntegrationTest {
         createRequest.setFirstName("Иван");
         createRequest.setLastName("Петров");
 
-        String responseJson = mockMvc.perform(post("/api/v1/clients")
+        String responseJson = mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(createRequest)))
                 .andExpect(status().isCreated())
@@ -267,7 +268,7 @@ class ClientControllerIntegrationTest {
         updateRequest.setLastName("Петрова");
         updateRequest.setMiddleName("Сергеевна");
 
-        mockMvc.perform(put("/api/v1/clients/{clientId}", clientId)
+        mockMvc.perform(put("/clients/{clientId}", clientId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updateRequest)))
                 .andExpect(status().isOk())
@@ -286,7 +287,7 @@ class ClientControllerIntegrationTest {
         ClientUpdateRequest updateRequest = new ClientUpdateRequest();
         updateRequest.setFirstName("Светлана");
 
-        mockMvc.perform(put("/api/v1/clients/{clientId}", randomId)
+        mockMvc.perform(put("/clients/{clientId}", randomId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updateRequest)))
                 .andExpect(status().isNotFound());

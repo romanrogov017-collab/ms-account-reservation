@@ -18,7 +18,6 @@ public class CurrencyService {
         String url = String.format("%s/convert?from=%s&to=%s&amount=1&access_key=%s",
                 properties.getBaseUrl(), fromCurrency, toCurrency, properties.getApiKey());
 
-        // Пример ответа exchangerate.host: { "result": 1.23, "success": true, ... }
         CurrencyResponse response = restTemplate.getForObject(url, CurrencyResponse.class);
         if (response == null || response.getResult() == null) {
             throw new RuntimeException("Не удалось получить курс валют");
@@ -31,10 +30,6 @@ public class CurrencyService {
 
         public BigDecimal getResult() {
             return result;
-        }
-
-        public void setResult(BigDecimal result) {
-            this.result = result;
         }
     }
 }

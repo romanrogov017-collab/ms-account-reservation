@@ -6,10 +6,11 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.nsi.msaccountreservation.dto.*;
 import ru.nsi.msaccountreservation.entity.ClientEntity;
+import ru.nsi.msaccountreservation.entity.ClientStatus;
 import ru.nsi.msaccountreservation.exception.ClientAlreadyExistsException;
 import ru.nsi.msaccountreservation.exception.ClientNotFoundException;
-import ru.nsi.msaccountreservation.model.*;
 import ru.nsi.msaccountreservation.repository.ClientRepository;
 
 import java.time.ZoneOffset;
@@ -33,7 +34,7 @@ public class ClientService {
         client.setFirstName(request.getFirstName());
         client.setLastName(request.getLastName());
         client.setMiddleName(request.getMiddleName());
-        client.setStatus(ru.nsi.msaccountreservation.entity.ClientStatus.ACTIVE);
+        client.setStatus(ClientStatus.ACTIVE);
 
         ClientEntity saved = clientRepository.save(client);
         return toResponse(saved);
@@ -89,7 +90,7 @@ public class ClientService {
         ClientEntity client = clientRepository.findById(id)
                 .orElseThrow(() -> new ClientNotFoundException(id));
 
-        client.setStatus(ru.nsi.msaccountreservation.entity.ClientStatus.DELETED);
+        client.setStatus(ClientStatus.DELETED);
         clientRepository.save(client);
     }
 
@@ -100,7 +101,7 @@ public class ClientService {
         ClientExistsResponse response = new ClientExistsResponse();
         response.setExists(true);
         response.setClientId(client.getId());
-        response.setStatus(ru.nsi.msaccountreservation.model.ClientStatus.fromValue(client.getStatus().name()));
+        response.setStatus(client.getStatus());
         return response;
     }
 
@@ -116,7 +117,7 @@ public class ClientService {
         response.setFirstName(client.getFirstName());
         response.setLastName(client.getLastName());
         response.setMiddleName(client.getMiddleName());
-        response.setStatus(ru.nsi.msaccountreservation.model.ClientStatus.fromValue(client.getStatus().name()));
+        response.setStatus(client.getStatus());
         response.setCreatedAt(client.getCreatedAt() != null ? client.getCreatedAt().atOffset(ZoneOffset.UTC) : null);
         response.setUpdatedAt(client.getUpdatedAt() != null ? client.getUpdatedAt().atOffset(ZoneOffset.UTC) : null);
     }
@@ -127,7 +128,7 @@ public class ClientService {
         response.setFirstName(client.getFirstName());
         response.setLastName(client.getLastName());
         response.setMiddleName(client.getMiddleName());
-        response.setStatus(ru.nsi.msaccountreservation.model.ClientStatus.fromValue(client.getStatus().name()));
+        response.setStatus(client.getStatus());
         response.setCreatedAt(client.getCreatedAt() != null ? client.getCreatedAt().atOffset(ZoneOffset.UTC) : null);
         response.setUpdatedAt(client.getUpdatedAt() != null ? client.getUpdatedAt().atOffset(ZoneOffset.UTC) : null);
         response.setHasAccounts(false);
@@ -140,7 +141,7 @@ public class ClientService {
         response.setFirstName(client.getFirstName());
         response.setLastName(client.getLastName());
         response.setMiddleName(client.getMiddleName());
-        response.setStatus(ru.nsi.msaccountreservation.model.ClientStatus.fromValue(client.getStatus().name()));
+        response.setStatus(client.getStatus());
         return response;
     }
 }
