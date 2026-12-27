@@ -1,0 +1,48 @@
+### 1. Создать клиента (ожидается 201)
+### 2. Создать того же клиента повторно (ожидается 409)
+POST http://localhost:8080/clients
+Content-Type: application/json
+
+{
+  "mdmId": 1234567890,
+  "firstName": "Иван",
+  "lastName": "Петров",
+  "middleName": "Сергеевич"
+}
+
+### 3. Невалидные данные — без firstName (ожидается 400)
+POST http://localhost:8080/clients
+Content-Type: application/json
+
+{
+  "mdmId": 1234567891,
+  "lastName": "Петров"
+}
+
+### 4. Получить всех (ожидается 200)
+GET http://localhost:8080/clients?page=0&size=20
+
+### 5. Получить по ID
+GET http://localhost:8080/clients/398de656-a1fb-4fca-a426-687239f701b3
+
+### 6. Несуществующий ID (ожидается 404)
+GET http://localhost:8080/clients/00000000-0000-0000-0000-000000000000
+
+### 7. Обновить клиента (ожидается 200)
+PUT http://localhost:8080/clients/9c8e4a09-a34f-4ecd-976b-98f81459df13
+Content-Type: application/json
+
+{
+  "firstName": "Светлана",
+  "lastName": "Петрова",
+  "middleName": "Сергеевна"
+}
+
+### 8. Удалить (soft delete) (ожидается 204)
+DELETE http://localhost:8080/clients/20d41c1d-b87e-4da9-b18b-e795399ec937
+
+### 9. Проверить exists (ожидается 200)
+GET http://localhost:8080/clients/20d41c1d-b87e-4da9-b18b-e795399ec937/exists
+
+### 10. Проверка exchangerate.host
+GET http://localhost:8080/currency/rate?from=USD&to=EUR
