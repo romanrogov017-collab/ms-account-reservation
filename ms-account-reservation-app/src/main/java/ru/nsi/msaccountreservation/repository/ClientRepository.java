@@ -15,8 +15,6 @@ public interface ClientRepository extends JpaRepository<ClientEntity, UUID> {
 
     boolean existsByMdmId (Long mdmId);
 
-//    Optional<ClientEntity> findByMdmId(Long mdmId);
-//
 @Query("""
         SELECT c FROM ClientEntity c
         WHERE (:lastName IS NULL OR LOWER(c.lastName) LIKE LOWER(CONCAT('%', CAST(:lastName AS string), '%')))

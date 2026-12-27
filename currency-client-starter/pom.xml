@@ -15,26 +15,21 @@
     <description>Spring Boot Starter for currency exchange rates</description>
 
     <dependencies>
-        <!-- Spring Boot Autoconfigure (для @AutoConfiguration, @ConditionalOnMissingBean) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
         </dependency>
 
-        <!-- RestTemplate (или WebClient) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Генерация метаданных для @ConfigurationProperties (подсказки в application.yml) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
             <optional>true</optional>
         </dependency>
     </dependencies>
-
-    <!-- НЕТ spring-boot-maven-plugin! Это библиотека, а не запускаемое приложение -->
 
 </project>

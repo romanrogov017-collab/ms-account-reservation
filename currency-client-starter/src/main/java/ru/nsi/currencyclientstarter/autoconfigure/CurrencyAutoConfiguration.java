@@ -21,14 +21,6 @@ public class CurrencyAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public CurrencyService currencyService(RestTemplate restTemplate, CurrencyProperties properties) {
-
-
-        System.out.println("CurrencyProperties baseUrl = " + properties.getBaseUrl());
-        System.out.println("CurrencyProperties apiKey = " + properties.getApiKey());
-
-
-
         return new CurrencyService(restTemplate, properties);
     }
-
 }

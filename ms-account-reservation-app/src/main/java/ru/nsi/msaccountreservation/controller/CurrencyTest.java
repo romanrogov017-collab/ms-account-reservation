@@ -11,12 +11,12 @@ import java.math.BigDecimal;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1")
+@RequestMapping("/currency")
 public class CurrencyTest {
 
     private final CurrencyClientService currencyClientService;
 
-    @GetMapping("/currency/rate")
+    @GetMapping("/rate")
     public BigDecimal getRate(@RequestParam String from, @RequestParam String to) {
         return currencyClientService.getRate(from, to);
     }

@@ -21,6 +21,19 @@ spring:
     change-log: classpath:/db/changelog/db.changelog-master.xml
     enabled: true
 
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 30m
+      cache-null-values: false
+
 app:
   currency-client:
     base-url: https://api.exchangerate.host
@@ -32,7 +45,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, info, threaddump, heapdump
+        include: health, info, threaddump, heapdump, prometeus
   endpoint:
     heapdump:
       access: unrestricted
